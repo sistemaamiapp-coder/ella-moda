@@ -1056,8 +1056,10 @@ table.data-table { width: 100%; border-collapse: collapse; font-size: 12px; min-
 .search-inline svg { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); width: 16px; height: 16px; color: var(--muted-2); }
 .search-inline input { padding-left: 36px; }
 
-.kanban { display: flex; gap: 14px; overflow-x: auto; padding-bottom: 8px; align-items: flex-start; }
-.kanban-col { flex: 0 0 288px; background: rgba(255, 255, 255, .55); border: 1px solid var(--line); border-radius: 18px; padding: 10px; }
+.kanban { display: flex; gap: 12px; overflow-x: auto; padding-bottom: 8px; align-items: flex-start; }
+.kanban-col { flex: 1 1 0; min-width: 178px; background: rgba(255, 255, 255, .55); border: 1px solid var(--line); border-radius: 18px; padding: 10px; }
+.order-track { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 4px 16px; margin-bottom: 14px; }
+.order-track .track { margin: 14px 0; }
 .kanban-head { display: flex; align-items: center; justify-content: space-between; padding: 4px 6px 10px; }
 .kanban-head strong { font-family: var(--font-display); font-size: 12px; letter-spacing: .02em; }
 .kanban-head span { font-size: 10px; font-weight: 800; background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 1px 8px; color: var(--muted); }
@@ -1460,7 +1462,7 @@ table.data-table { width: 100%; border-collapse: collapse; font-size: 12px; min-
   .kpi-grid { gap: 10px; }
   .kpi-card { padding: 14px; }
   .kpi-value { font-size: 21px; }
-  .kanban-col { flex-basis: 260px; }
+  .kanban-col { min-width: 236px; }
   .menu-admin-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
   .admin-prod-actions .btn { font-size: 9.5px; padding: 6px; }
   .image-picker { grid-template-columns: repeat(4, 1fr); }

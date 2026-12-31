@@ -1682,12 +1682,14 @@ function openCheckout() {
 
 function orderSteps(order) {
   const delivery = order.type === 'delivery';
-  return [
+  const steps = [
     { key: 'novo', label: 'Pedido recebido', hint: 'Recebemos o seu pedido' },
     { key: 'preparo', label: 'Separando peças', hint: 'Suas peças estão sendo conferidas agora' },
-    { key: delivery ? 'entrega' : 'pronto', label: delivery ? 'Saiu para entrega' : 'Pronto para retirada', hint: delivery ? 'A caminho da sua casa' : 'Pode vir buscar no ateliê' },
-    { key: 'concluido', label: delivery ? 'Entregue' : 'Retirado', hint: 'Esperamos que você ame!' }
+    { key: 'pronto', label: delivery ? 'Peças prontas' : 'Pronto para retirada', hint: delivery ? 'Aguardando a saída do entregador' : 'Pode vir buscar no ateliê' }
   ];
+  if (delivery) steps.push({ key: 'entrega', label: 'Saiu para entrega', hint: 'A caminho da sua casa' });
+  steps.push({ key: 'concluido', label: delivery ? 'Entregue' : 'Retirado', hint: 'Esperamos que você ame!' });
+  return steps;
 }
 
 function orderProgressHTML(order) {
@@ -1695,7 +1697,8 @@ function orderProgressHTML(order) {
     return `<div class="coupon-applied" style="background:#fde7e3;border-color:#f5c6be;color:#b21c10;">${icon('x')} Pedido cancelado</div>`;
   }
   const steps = orderSteps(order);
-  const rank = { novo: 0, preparo: 1, pronto: 2, entrega: 2, concluido: 3 }[order.status] ?? 0;
+  const found = steps.findIndex((s) => s.key === order.status);
+  const rank = found < 0 ? 0 : found;
   return `<div class="track">
     ${steps.map((s, i) => `
       <div class="track-step ${i < rank ? 'done' : ''} ${i === rank ? 'current' : ''}">
@@ -2158,7 +2161,10 @@ function openAdminOrder(id) {
   const flow = o.type === 'delivery' ? ['novo', 'preparo', 'pronto', 'entrega', 'concluido'] : ['novo', 'preparo', 'pronto', 'concluido'];
   const idx = flow.indexOf(o.status);
   const next = idx >= 0 && idx < flow.length - 1 ? flow[idx + 1] : null;
-  const nextLabel = next ? (next === 'preparo' ? 'Aceitar e separar' : next === 'pronto' ? 'Marcar como pronto' : next === 'entrega' ? 'Saiu para entrega' : 'Concluir pedido') : '';
+  const nextLabel = next === 'preparo' ? 'Aceitar e separar'
+    : next === 'pronto' ? 'Marcar como pronto'
+    : next === 'entrega' ? 'Saiu para entrega'
+    : next === 'concluido' ? (o.type === 'delivery' ? 'Marcar como entregue' : 'Marcar como retirado') : '';
 
   openModal(`
     <button class="modal-close" type="button" data-act="close-modal" aria-label="Fechar">${icon('x')}</button>
@@ -2176,6 +2182,7 @@ function openAdminOrder(id) {
         <div class="mini-stat"><small>Endereço</small><strong style="font-size:12px;margin-top:5px;font-family:Inter;">${o.type === 'delivery' ? esc(o.customer.address || '—') : 'Retirada no ateliê'}</strong>${o.type === 'delivery' && o.deliveryKm ? `<small>${String(o.deliveryKm).replace('.', ',')} km da loja</small>` : ''}</div>
         <div class="mini-stat"><small>Total</small><strong>${money(o.total)}</strong><small>${o.coupon ? 'cupom ' + esc(o.coupon) : 'sem cupom'}</small></div>
       </div>
+      <div class="order-track">${orderProgressHTML(o)}</div>
       <div class="panel" style="box-shadow:none;">
         <div class="panel-body">
           <div class="table-wrap"><table class="data-table" style="min-width:0;">
@@ -2226,8 +2233,8 @@ async function setOrderStatus(id, status) {
   o.statusHistory = o.statusHistory || [];
   o.statusHistory.push({ status, at: new Date().toISOString() });
   try { localStorage.setItem(DB_KEY, JSON.stringify(data)); } catch (e) { /* ignore */ }
-  closeModal();
   renderAdmin();
+  openAdminOrder(id);
   toast(`Pedido #${o.code}: ${STATUS_LABEL[status]}`);
 }
 
