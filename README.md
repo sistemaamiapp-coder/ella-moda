@@ -19,7 +19,7 @@ Os dois servem exatamente os mesmos arquivos e falam com o mesmo banco. O painel
 ## O que o painel oferece
 
 - **Visão geral**: faturamento, pedidos, ticket médio, peças vendidas, gráfico da semana e mais vendidos
-- **Pedidos**: quadro por status (novo → separando peças → pronto → em rota → concluído), impressão de comanda
+- **Pedidos**: quadro por status (novo → separando peças → pronto → em rota → concluído), impressão de nota
 - **Catálogo**: criar, editar, pausar e excluir peças, com grade de tamanhos (com acréscimo por tamanho), cores e serviços extras
 - **Categorias**: criar, renomear, escolher o ícone e reordenar as seções da loja
 - **Cupons**: percentual, valor fixo ou frete grátis, com validade, pedido mínimo e limite de uso

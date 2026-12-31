@@ -2201,7 +2201,7 @@ function openAdminOrder(id) {
     </div>
     <div class="modal-foot" style="justify-content:space-between;flex-wrap:wrap;">
       <div style="display:flex;gap:7px;flex-wrap:wrap;">
-        <button class="btn btn-soft btn-sm" type="button" data-act="print-order" data-id="${esc(o.id)}">${icon('print')} Imprimir comanda</button>
+        <button class="btn btn-soft btn-sm" type="button" data-act="print-order" data-id="${esc(o.id)}">${icon('print')} Imprimir nota</button>
         <a class="btn btn-soft btn-sm" href="${waLink(`Olá, ${o.customer.name}! Sobre o pedido #${o.code}:`)}" target="_blank" rel="noopener">${icon('whatsapp')} Cliente</a>
       </div>
       <div style="display:flex;gap:7px;flex-wrap:wrap;">
@@ -2236,7 +2236,7 @@ function printOrder(id) {
   if (!o) return;
   const area = $('#printArea');
   area.innerHTML = `
-    <h1>${esc(data.settings.storeName)} — Comanda #${o.code}</h1>
+    <h1>${esc(data.settings.storeName)} — Nota #${o.code}</h1>
     <p class="pr-sub">${esc(fmtDayLong(o.createdAt))} · ${esc(fmtTime(o.createdAt))} · ${TYPE_LABEL[o.type]} · ${PAY_LABEL[o.payment]}</p>
     <p><b>Cliente:</b> ${esc(o.customer.name)} · ${esc(o.customer.phone)}</p>
     ${o.type === 'delivery' ? `<p><b>Endereço:</b> ${esc(o.customer.address || '—')}</p>` : '<p><b>Retirada no ateliê</b></p>'}
