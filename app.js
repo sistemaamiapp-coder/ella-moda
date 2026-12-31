@@ -335,6 +335,11 @@ function seedData() {
       phone: '(11) 99999-0000',
       whatsapp: '5511999990000',
       instagram: '@ellamoda',
+      facebook: '',
+      x: '',
+      threads: '',
+      tiktok: '',
+      youtube: '',
       address: 'Rua das Acácias, 145 — Centro, São Paulo/SP',
       deliveryFee: 18,
       freeFrom: 300,
@@ -419,6 +424,7 @@ function normalizeSettings(s) {
   s.storeLat = s.storeLat == null || !Number.isFinite(Number(s.storeLat)) ? null : Number(s.storeLat);
   s.storeLng = s.storeLng == null || !Number.isFinite(Number(s.storeLng)) ? null : Number(s.storeLng);
   if (typeof s.geoAddress !== 'string') s.geoAddress = '';
+  SOCIALS.forEach((def) => { if (typeof s[def.key] !== 'string') s[def.key] = ''; });
   return s;
 }
 
@@ -994,6 +1000,38 @@ function heroTitleHTML(title) {
   return esc(text);
 }
 
+const SOCIALS = [
+  { key: 'instagram', label: 'Instagram', icon: 'instagram', base: 'https://instagram.com/' },
+  { key: 'facebook', label: 'Facebook', icon: 'facebook', base: 'https://facebook.com/' },
+  { key: 'x', label: 'X', icon: 'twitter-x', base: 'https://x.com/' },
+  { key: 'threads', label: 'Threads', icon: 'threads', base: 'https://threads.net/@' },
+  { key: 'tiktok', label: 'TikTok', icon: 'tiktok', base: 'https://tiktok.com/@' },
+  { key: 'youtube', label: 'YouTube', icon: 'youtube', base: 'https://youtube.com/@' }
+];
+
+function socialClean(value) {
+  return String(value == null ? '' : value).trim().replace(/\s+/g, '');
+}
+
+function socialHref(def, value) {
+  const raw = socialClean(value);
+  if (!raw) return '';
+  if (/^https?:\/\//i.test(raw)) return raw;
+  let rest = raw.replace(/^www\./i, '');
+  if (rest.indexOf('/') >= 0) rest = rest.slice(rest.indexOf('/') + 1);
+  const handle = rest.replace(/^@+/, '').replace(/^\/+/, '');
+  if (!handle) return '';
+  return def.base + handle;
+}
+
+function socialLinks(s) {
+  return SOCIALS.map((def) => {
+    const href = socialHref(def, s[def.key]);
+    if (!href) return null;
+    return { label: def.label, icon: def.icon, href, handle: socialClean(s[def.key]).replace(/^@/, '') };
+  }).filter(Boolean);
+}
+
 function waLink(message) {
   const phone = digits(data.settings.whatsapp);
   return `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
@@ -1031,9 +1069,16 @@ function applySettings() {
       ? 'No momento, pedidos apenas para <b>retirada no ateliê</b>.'
       : `Entrega em toda a região por <b>${money(s.deliveryFee)}</b>${s.freeFrom > 0 ? `, grátis acima de ${money(s.freeFrom)}` : ''}. Troca fácil em até 7 dias.`;
   }
-  const insta = String(s.instagram || '').replace(/^@/, '');
-  $('#infoInstagram').textContent = s.instagram || '';
-  $('#infoInstagram').href = insta ? `https://instagram.com/${insta}` : '#';
+  const instaDef = SOCIALS.find((d) => d.key === 'instagram');
+  const instaHref = socialHref(instaDef, s.instagram);
+  $('#infoInstagram').textContent = socialClean(s.instagram) || '';
+  $('#infoInstagram').href = instaHref || '#';
+  const socBox = $('#footerSocial');
+  if (socBox) {
+    const links = socialLinks(s);
+    socBox.innerHTML = links.map((l) => `<a class="soc-link" href="${esc(l.href)}" target="_blank" rel="noopener" title="${esc(l.label)} — ${esc(l.handle)}" aria-label="${esc(l.label)}"><svg><use href="#i-${esc(l.icon)}"/></svg></a>`).join('');
+    socBox.hidden = !links.length;
+  }
   $('#floatEta').textContent = s.deliveryEnabled === false ? 'Retirada no ateliê' : 'Entrega na região';
   $('#floatEtaLabel').textContent = s.deliveryEnabled === false
     ? 'no endereço da loja'
@@ -3030,7 +3075,6 @@ function adminSettingsHTML() {
               <div class="field"><label for="stTag">Slogan</label><input id="stTag" name="tagline" maxlength="40" value="${esc(s.tagline)}"></div>
               <div class="field"><label for="stPhone">Telefone</label><input id="stPhone" name="phone" maxlength="20" value="${esc(s.phone)}"></div>
               <div class="field"><label for="stWhats">WhatsApp (só números)</label><input id="stWhats" name="whatsapp" maxlength="20" value="${esc(s.whatsapp)}" placeholder="5521999990000"></div>
-              <div class="field"><label for="stInsta">Instagram</label><input id="stInsta" name="instagram" maxlength="40" value="${esc(s.instagram)}"></div>
               <div class="field"><label for="stPix">Chave Pix</label><input id="stPix" name="pixKey" maxlength="80" value="${esc(s.pixKey)}"></div>
             </div>
           </section>
@@ -3066,6 +3110,17 @@ function adminSettingsHTML() {
           </section>
 
           <section class="settings-card col-start">
+            <div class="settings-card-head">
+              <div><h3>Redes sociais</h3><p>Perfis exibidos como ícones no rodapé da loja.</p></div>
+              <button class="btn btn-soft btn-sm" type="submit" data-save="Redes sociais">Salvar</button>
+            </div>
+            <div class="form-grid">
+              ${SOCIALS.map((def) => `<div class="field"><label for="stSoc-${def.key}">${def.label}</label><input id="stSoc-${def.key}" name="${def.key}" maxlength="120" value="${esc(s[def.key])}" placeholder="${def.base.endsWith('@') ? 'usuario ou link' : '@usuario ou link'}"></div>`).join('')}
+            </div>
+            <p style="font-size:11px;color:var(--muted-2);margin-top:10px;">Deixe vazio para não mostrar aquela rede. Aceita @usuário ou o link completo da página.</p>
+          </section>
+
+          <section class="settings-card">
             <div class="settings-card-head">
               <div><h3>Horário de funcionamento</h3><p>Usado quando o status está em “Seguir horário”.</p></div>
               <button class="btn btn-soft btn-sm" type="submit" data-save="Horário de funcionamento">Salvar</button>
@@ -3184,7 +3239,7 @@ function bindSettingsForm() {
     s.tagline = String(fd.get('tagline') || '').trim();
     s.phone = String(fd.get('phone') || '').trim();
     s.whatsapp = digits(fd.get('whatsapp'));
-    s.instagram = String(fd.get('instagram') || '').trim();
+    SOCIALS.forEach((def) => { s[def.key] = socialClean(fd.get(def.key)); });
     s.pixKey = String(fd.get('pixKey') || '').trim();
     s.address = String(fd.get('address') || '').trim();
     s.openMode = fd.get('openMode') || 'auto';
