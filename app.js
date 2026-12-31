@@ -3549,11 +3549,11 @@ function bindGlobal() {
   });
 
   $('#modalLayer').addEventListener('click', (e) => {
-    if (e.target.matches('[data-close-modal]')) closeModal();
-    if (e.target.matches('[data-close-drawer]')) closeDrawer();
+    if (e.target.closest('[data-close-modal]')) closeModal();
+    if (e.target.closest('[data-close-drawer]')) closeDrawer();
   });
   $('#drawerLayer').addEventListener('click', (e) => {
-    if (e.target.matches('[data-close-drawer]')) closeDrawer();
+    if (e.target.closest('[data-close-drawer]')) closeDrawer();
   });
 
   document.addEventListener('keydown', (e) => {
