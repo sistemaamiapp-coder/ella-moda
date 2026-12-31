@@ -3109,6 +3109,21 @@ function adminSettingsHTML() {
             </div>
           </section>
 
+          <section class="settings-card">
+            <div class="settings-card-head">
+              <div><h3>Segurança</h3><p>Senha de acesso ao painel, verificada na nuvem.</p></div>
+              <button class="btn btn-soft btn-sm" type="submit" data-save="Segurança">Salvar</button>
+            </div>
+            <div class="field">
+              <label for="stPin">Nova senha (4 a 64 caracteres)</label>
+              <div class="field-pass">
+                <input id="stPin" name="newPin" type="password" maxlength="64" autocomplete="new-password" placeholder="Deixe vazio para manter a atual">
+                <button class="eye-btn" type="button" data-eye="stPin" aria-label="Mostrar senha" aria-pressed="false">${icon('eye')}</button>
+              </div>
+            </div>
+            <p style="font-size:11px;color:var(--muted-2);margin-top:8px;">Pode usar letras, números e símbolos. A senha é conferida no servidor e vale para todos os aparelhos.</p>
+          </section>
+
           <section class="settings-card col-start">
             <div class="settings-card-head">
               <div><h3>Redes sociais</h3><p>Perfis exibidos como ícones no rodapé da loja.</p></div>
@@ -3135,21 +3150,6 @@ function adminSettingsHTML() {
                 </div>`;
               }).join('')}
             </div>
-          </section>
-
-          <section class="settings-card">
-            <div class="settings-card-head">
-              <div><h3>Segurança</h3><p>Senha de acesso ao painel, verificada na nuvem.</p></div>
-              <button class="btn btn-soft btn-sm" type="submit" data-save="Segurança">Salvar</button>
-            </div>
-            <div class="field">
-              <label for="stPin">Nova senha (4 a 64 caracteres)</label>
-              <div class="field-pass">
-                <input id="stPin" name="newPin" type="password" maxlength="64" autocomplete="new-password" placeholder="Deixe vazio para manter a atual">
-                <button class="eye-btn" type="button" data-eye="stPin" aria-label="Mostrar senha" aria-pressed="false">${icon('eye')}</button>
-              </div>
-            </div>
-            <p style="font-size:11px;color:var(--muted-2);margin-top:8px;">Pode usar letras, números e símbolos. A senha é conferida no servidor e vale para todos os aparelhos.</p>
           </section>
 
           <section class="settings-card">
