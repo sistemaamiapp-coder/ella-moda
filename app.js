@@ -2764,7 +2764,7 @@ function adminReportsHTML() {
       </div>
     </section>
 
-    <div class="dash-grid">
+    <div class="dash-grid dash-stack">
       <section class="panel">
         <div class="panel-head"><div><h2>Vendas por dia</h2><p>${esc(state.report.from)} até ${esc(state.report.to)}</p></div></div>
         <div class="panel-body"><div class="table-wrap"><table class="data-table">

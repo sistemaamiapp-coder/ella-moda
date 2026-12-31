@@ -997,6 +997,7 @@ b, strong { font-weight: 700; }
 .media-actions .icon-btn:disabled { opacity: .4; cursor: not-allowed; transform: none; }
 .panel-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 .dash-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 16px; align-items: start; }
+.dash-stack { grid-template-columns: 1fr; }
 .chart-wrap { position: relative; height: 230px; margin-top: 10px; }
 .chart-wrap canvas { max-width: 100%; }
 
@@ -1205,8 +1206,8 @@ table.data-table { width: 100%; border-collapse: collapse; font-size: 12px; min-
 .mini-stat small { font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
 .mini-stat strong { display: block; font-family: var(--font-display); font-size: 20px; font-weight: 800; margin-top: 3px; }
 .pay-list { display: flex; flex-direction: column; gap: 9px; }
-.pay-line { display: flex; justify-content: space-between; align-items: center; font-size: 12px; }
-.pay-line .bar { flex: 1; margin: 0 12px; height: 6px; background: #f4e9e7; border-radius: 999px; overflow: hidden; }
+.pay-line { display: grid; grid-template-columns: minmax(120px, 210px) 1fr auto; align-items: center; font-size: 12px; }
+.pay-line .bar { margin: 0 12px; height: 6px; background: #f4e9e7; border-radius: 999px; overflow: hidden; }
 .pay-line .bar i { display: block; height: 100%; background: var(--grad); }
 
 .settings-grid { column-count: 2; column-gap: 16px; }
