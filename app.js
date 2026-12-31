@@ -2148,6 +2148,22 @@ function renderChart() {
 /* ------------------------------------------------------------
    11. Administração — pedidos
    ------------------------------------------------------------ */
+function orderNext(o) {
+  const flow = o.type === 'delivery' ? ['novo', 'preparo', 'pronto', 'entrega', 'concluido'] : ['novo', 'preparo', 'pronto', 'concluido'];
+  const idx = flow.indexOf(o.status);
+  const next = idx >= 0 && idx < flow.length - 1 ? flow[idx + 1] : null;
+  if (!next) return { next: null, label: '', short: '' };
+  const label = next === 'preparo' ? 'Aceitar e separar'
+    : next === 'pronto' ? 'Marcar como pronto'
+    : next === 'entrega' ? 'Saiu para entrega'
+    : (o.type === 'delivery' ? 'Marcar como entregue' : 'Marcar como retirado');
+  const short = next === 'preparo' ? 'Aceitar'
+    : next === 'pronto' ? 'Marcar pronto'
+    : next === 'entrega' ? 'Saiu para entrega'
+    : (o.type === 'delivery' ? 'Marcar entregue' : 'Marcar retirado');
+  return { next, label, short };
+}
+
 function adminOrdersHTML() {
   const filter = state.orderFilter;
   const counts = {};
@@ -2185,6 +2201,7 @@ function adminOrdersHTML() {
 
 function orderCardHTML(o) {
   const itemsLabel = o.items.map((i) => `${i.qty}× ${i.name}`).join(' · ');
+  const step = orderNext(o);
   return `
     <article class="order-card" data-act="open-admin-order" data-id="${esc(o.id)}">
       <div class="order-card-top">
@@ -2197,19 +2214,14 @@ function orderCardHTML(o) {
         <b>${money(o.total)}</b>
         <span class="status-chip s-${o.status}">${STATUS_LABEL[o.status]}</span>
       </div>
+      ${step.next ? `<button class="oc-next" type="button" data-act="set-status" data-id="${esc(o.id)}" data-status="${step.next}" title="Próximo passo: ${step.label}">${icon('check')} ${step.short}</button>` : ''}
     </article>`;
 }
 
 function openAdminOrder(id) {
   const o = data.orders.find((x) => x.id === id);
   if (!o) return;
-  const flow = o.type === 'delivery' ? ['novo', 'preparo', 'pronto', 'entrega', 'concluido'] : ['novo', 'preparo', 'pronto', 'concluido'];
-  const idx = flow.indexOf(o.status);
-  const next = idx >= 0 && idx < flow.length - 1 ? flow[idx + 1] : null;
-  const nextLabel = next === 'preparo' ? 'Aceitar e separar'
-    : next === 'pronto' ? 'Marcar como pronto'
-    : next === 'entrega' ? 'Saiu para entrega'
-    : next === 'concluido' ? (o.type === 'delivery' ? 'Marcar como entregue' : 'Marcar como retirado') : '';
+  const { next, label: nextLabel } = orderNext(o);
 
   openModal(`
     <button class="modal-close" type="button" data-act="close-modal" aria-label="Fechar">${icon('x')}</button>
@@ -2278,8 +2290,9 @@ async function setOrderStatus(id, status) {
   o.statusHistory = o.statusHistory || [];
   o.statusHistory.push({ status, at: new Date().toISOString() });
   try { localStorage.setItem(DB_KEY, JSON.stringify(data)); } catch (e) { /* ignore */ }
+  const modalAberto = !$('#modalLayer').hidden;
   renderAdmin();
-  openAdminOrder(id);
+  if (modalAberto) openAdminOrder(id);
   toast(`Pedido #${o.code}: ${STATUS_LABEL[status]}`);
 }
 

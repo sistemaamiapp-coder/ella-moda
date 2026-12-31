@@ -1092,6 +1092,14 @@ table.data-table { width: 100%; border-collapse: collapse; font-size: 12px; min-
 .order-card-items { font-size: 10.5px; color: var(--muted); margin: 4px 0 8px; line-height: 1.45; }
 .order-card-foot { display: flex; justify-content: space-between; align-items: center; padding-top: 8px; border-top: 1px dashed var(--line); }
 .order-card-foot b { font-family: var(--font-display); font-size: 12px; }
+.oc-next {
+  width: 100%; margin-top: 9px; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  border: 1px solid rgba(157, 92, 102, .22); background: var(--pink-soft); color: var(--pink-deep);
+  border-radius: 999px; padding: 7px 10px; font-size: 11px; font-weight: 700; cursor: pointer;
+  transition: background .16s ease, color .16s ease, border-color .16s ease;
+}
+.oc-next:hover { background: var(--pink-deep); color: #fdf6f2; border-color: transparent; }
+.oc-next svg { width: 13px; height: 13px; }
 .kanban-empty { font-size: 11px; color: var(--muted-2); text-align: center; padding: 20px 6px; border: 1px dashed var(--line); border-radius: 12px; }
 
 .menu-admin-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; }
