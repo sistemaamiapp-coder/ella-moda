@@ -77,6 +77,10 @@ const STATUS_LABEL = {
   novo: 'Novo', preparo: 'Separando peças', pronto: 'Pronto', entrega: 'Em rota',
   concluido: 'Concluído', cancelado: 'Cancelado'
 };
+const STATUS_SHORT = {
+  novo: 'Novo', preparo: 'Preparo', pronto: 'Pronto', entrega: 'Em rota',
+  concluido: 'Concluído', cancelado: 'Cancelado'
+};
 const STATUS_LIST = ['novo', 'preparo', 'pronto', 'entrega', 'concluido', 'cancelado'];
 const WEEK = ['Domingo', 'Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado'];
 
@@ -2212,7 +2216,7 @@ function orderCardHTML(o) {
       <div class="order-card-items">${esc(itemsLabel.length > 70 ? itemsLabel.slice(0, 70) + '…' : itemsLabel)}</div>
       <div class="order-card-foot">
         <b>${money(o.total)}</b>
-        <span class="status-chip s-${o.status}">${STATUS_LABEL[o.status]}</span>
+        <span class="status-chip s-${o.status}">${STATUS_SHORT[o.status]}</span>
       </div>
       ${step.next ? `<button class="oc-next" type="button" data-act="set-status" data-id="${esc(o.id)}" data-status="${step.next}" title="Próximo passo: ${step.label}">${icon('check')} ${step.short}</button>` : ''}
     </article>`;
