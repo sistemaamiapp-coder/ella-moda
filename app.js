@@ -1014,7 +1014,16 @@ function applySettings() {
   if (s.hero.image) $('#heroImage').src = s.hero.image;
   $('#heroWhats').href = waLink(`Olá! Vim pelo site da ${s.storeName} e gostaria de fazer um pedido 🎉`);
   $('#menuHours').textContent = todayHoursLabel();
-  $('#infoPhone').textContent = s.phone;
+  const waNum = digits(s.whatsapp);
+  const infoPhone = $('#infoPhone');
+  infoPhone.innerHTML = esc(s.phone) + (waNum ? ' <svg class="ip-ico"><use href="#i-whatsapp"/></svg>' : '');
+  infoPhone.classList.toggle('is-link', !!waNum);
+  infoPhone.title = waNum ? 'Abrir conversa no WhatsApp' : '';
+  if (waNum) {
+    infoPhone.href = waLink(`Olá! Vim pelo site da ${s.storeName} e gostaria de falar sobre as peças 💗`);
+  } else {
+    infoPhone.removeAttribute('href');
+  }
   $('#infoMin').textContent = money(s.minOrder);
   const infoDelivery = $('#infoDelivery');
   if (infoDelivery) {

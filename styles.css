@@ -582,6 +582,13 @@ b, strong { font-weight: 700; }
 .info-card h3 { font-size: 15px; margin-bottom: 6px; }
 .info-card p { font-size: 12.5px; color: var(--muted); line-height: 1.55; }
 .info-card b { color: var(--ink-2); }
+.info-phone {
+  display: flex; width: fit-content; align-items: center; gap: 6px;
+  font-size: 12.5px; color: var(--muted); line-height: 1.55; text-decoration: none;
+}
+.info-phone.is-link { color: var(--ink-2); border-bottom: 1px dashed rgba(157, 92, 102, .45); padding-bottom: 1px; }
+.info-phone.is-link:hover { color: var(--pink-deep); border-bottom-color: var(--pink-deep); }
+.info-phone .ip-ico { width: 14px; height: 14px; color: #1d9c55; }
 .contact-card .link-arrow { margin-top: 10px; }
 
 .shop-footer {
