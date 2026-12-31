@@ -3037,19 +3037,6 @@ function adminSettingsHTML() {
 
           <section class="settings-card">
             <div class="settings-card-head">
-              <div><h3>Pagamentos</h3><p>Formas aceitas no checkout.</p></div>
-              <button class="btn btn-soft btn-sm" type="submit" data-save="Pagamentos">Salvar</button>
-            </div>
-            <div class="check-row">
-              <label class="check-line"><input type="checkbox" name="payPix" ${s.payment.pix ? 'checked' : ''}> Pix</label>
-              <label class="check-line"><input type="checkbox" name="payCard" ${s.payment.card ? 'checked' : ''}> Cartão (débito ou crédito)</label>
-              <label class="check-line"><input type="checkbox" name="payCash" ${s.payment.cash ? 'checked' : ''}> Dinheiro</label>
-            </div>
-            <p style="font-size:11px;color:var(--muted-2);margin-top:10px;">Deixe pelo menos uma forma ativa.</p>
-          </section>
-
-          <section class="settings-card">
-            <div class="settings-card-head">
               <div><h3>Entrega e operação</h3><p>Defina como o cliente recebe o pedido e a área atendida.</p></div>
               <button class="btn btn-soft btn-sm" type="submit" data-save="Entrega e operação">Salvar</button>
             </div>
@@ -3078,7 +3065,7 @@ function adminSettingsHTML() {
             </div>
           </section>
 
-          <section class="settings-card">
+          <section class="settings-card col-start">
             <div class="settings-card-head">
               <div><h3>Horário de funcionamento</h3><p>Usado quando o status está em “Seguir horário”.</p></div>
               <button class="btn btn-soft btn-sm" type="submit" data-save="Horário de funcionamento">Salvar</button>
@@ -3108,6 +3095,19 @@ function adminSettingsHTML() {
               </div>
             </div>
             <p style="font-size:11px;color:var(--muted-2);margin-top:8px;">Pode usar letras, números e símbolos. A senha é conferida no servidor e vale para todos os aparelhos.</p>
+          </section>
+
+          <section class="settings-card">
+            <div class="settings-card-head">
+              <div><h3>Pagamentos</h3><p>Formas aceitas no checkout.</p></div>
+              <button class="btn btn-soft btn-sm" type="submit" data-save="Pagamentos">Salvar</button>
+            </div>
+            <div class="check-row">
+              <label class="check-line"><input type="checkbox" name="payPix" ${s.payment.pix ? 'checked' : ''}> Pix</label>
+              <label class="check-line"><input type="checkbox" name="payCard" ${s.payment.card ? 'checked' : ''}> Cartão (débito ou crédito)</label>
+              <label class="check-line"><input type="checkbox" name="payCash" ${s.payment.cash ? 'checked' : ''}> Dinheiro</label>
+            </div>
+            <p style="font-size:11px;color:var(--muted-2);margin-top:10px;">Deixe pelo menos uma forma ativa.</p>
           </section>
 
         <section class="settings-card full">

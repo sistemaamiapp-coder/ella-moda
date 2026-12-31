@@ -1211,6 +1211,7 @@ table.data-table { width: 100%; border-collapse: collapse; font-size: 12px; min-
 .pay-line .bar i { display: block; height: 100%; background: var(--grad); }
 
 .settings-grid { column-count: 2; column-gap: 16px; }
+.settings-grid .col-start { break-before: column; }
 .settings-card { background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 20px; box-shadow: var(--shadow-sm); break-inside: avoid; -webkit-column-break-inside: avoid; margin-bottom: 16px; }
 .settings-card h3 { font-size: 14.5px; margin-bottom: 3px; }
 .settings-card > p { font-size: 11.5px; color: var(--muted); margin-bottom: 15px; }
@@ -1380,6 +1381,7 @@ table.data-table { width: 100%; border-collapse: collapse; font-size: 12px; min-
   .co-grid { grid-template-columns: 1fr; }
   .co-summary { border-left: 0; border-top: 1px solid var(--line); }
   .settings-grid { column-count: 1; }
+  .settings-grid .col-start { break-before: auto; }
   .settings-card.full { column-span: none; }
   .settings-card .form-grid.grid-3 { grid-template-columns: 1fr; }
   .form-grid { grid-template-columns: 1fr; }
