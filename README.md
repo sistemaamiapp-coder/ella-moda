@@ -4,6 +4,13 @@ Loja online da Ella Moda: vestidos, conjuntos, blusas e tricôs, calças e saias
 
 Sistema irmão do Guido's Gourmet e do Doce Encanto — mesma arquitetura, identidade visual e catálogo próprios.
 
+## Endereços
+
+- **https://ella-moda.pages.dev** — endereço principal (Cloudflare Pages)
+- https://sistemaamiapp-coder.github.io/ella-moda/ — espelho no GitHub Pages
+
+Os dois servem exatamente os mesmos arquivos e falam com o mesmo banco. O painel fica em `/#/admin` e o controle do site em `/controle/` de qualquer um dos dois.
+
 ## Acesso ao painel
 
 - Endereço: `#/admin` (botão "Área do administrador" no rodapé da loja)
@@ -27,7 +34,7 @@ Não há tela de backup nem campos de tempo de preparo: tudo é salvo sozinho no
 
 Página `/controle/` — a mesma do Guido's Gourmet e das outras lojas.
 
-1. Abra `https://<seu usuário>.github.io/ella-moda/controle/`.
+1. Abra `https://ella-moda.pages.dev/controle/` (ou o mesmo caminho no endereço do GitHub).
 2. Entre com o e-mail `sistemaamiapp@gmail.com` e a senha daquela conta no Supabase (não é a senha do painel).
 3. Use **Desligar o site** ou **Religar o site**.
 
@@ -68,7 +75,15 @@ Rosa empoeirado `#c08b93` / `#9d5c66`, dourado `#d9a441` / `#b8862f`, carvão ro
 
 ## Como publicar alterações
 
-Qualquer alteração enviada para a branch `main` é publicada automaticamente pelo GitHub Pages. Basta fazer commit e `git push`.
+Qualquer alteração enviada para a branch `main` é publicada automaticamente pelo **GitHub Pages**. Basta fazer commit e `git push`.
+
+O endereço **ella-moda.pages.dev** é um projeto Cloudflare Pages chamado `ella-moda` (conta `sistemaamiapp@gmail.com`). Ele é atualizado com um deploy da pasta:
+
+```
+npx wrangler pages deploy . --project-name=ella-moda --branch=main
+```
+
+Para que o Cloudflare também publique sozinho a cada push, conecte o repositório no painel do Cloudflare Pages (Workers & Pages › ella-moda › Settings › Build & deployments › Connect to Git). Enquanto isso não for feito, o GitHub Pages é o link sempre atualizado e o `pages.dev` recebe o mesmo conteúdo no deploy seguinte.
 
 ## Tecnologia
 
