@@ -32,13 +32,15 @@ Não há tela de backup nem campos de tempo de preparo: tudo é salvo sozinho no
 
 ## Desligar e religar o site
 
-Página `/controle/` — a mesma do Guido's Gourmet e das outras lojas.
+Página `/controle/` — a mesma do Guido's Gourmet e das outras lojas. **Não há nenhum link para ela dentro da loja ou do painel**: só chega quem conhece o endereço e tem a conta do Supabase.
 
 1. Abra `https://ella-moda.pages.dev/controle/` (ou o mesmo caminho no endereço do GitHub).
 2. Entre com o e-mail `sistemaamiapp@gmail.com` e a senha daquela conta no Supabase (não é a senha do painel).
 3. Use **Desligar o site** ou **Religar o site**.
 
 Desligar bloqueia o catálogo e os pedidos em todos os aparelhos na hora; a loja mostra um aviso de "fora do ar" e o painel recusa entradas novas. **Nada é apagado**: ao religar, tudo volta exatamente como estava. O login continua funcionando para religar.
+
+A trava é feita no banco, não na interface: a função `em_toggle_site` é `security definer`, só aceita execução de quem está autenticado e compara o e-mail do token com `em_private.admin_email`. Alguém que descubra a URL e tente chamar a API direto recebe `nao_autenticado` ou `sem_permissao`.
 
 ## Banco online (Supabase)
 

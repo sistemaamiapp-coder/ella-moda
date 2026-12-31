@@ -3041,7 +3041,6 @@ function adminSettingsHTML() {
                   <option value="auto"${s.openMode === 'auto' ? ' selected' : ''}>Seguir horário</option>
                   <option value="closed"${s.openMode === 'closed' ? ' selected' : ''}>Pausada</option>
                 </select>
-                <small style="font-size:11px;color:var(--muted-2);margin-top:4px;">Para tirar o site do ar para todos os aparelhos, use a página de controle: <a href="controle/" target="_blank" rel="noopener">/controle</a>.</small>
               </div>
             </div>
             <div class="form-grid">
