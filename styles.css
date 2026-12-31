@@ -124,7 +124,7 @@ b, strong { font-weight: 700; }
 }
 
 /* ---------- shared ---------- */
-.container, .topbar-inner, .shop-main, .footer-inner {
+.container, .topbar-inner, .cat-nav, .shop-main, .footer-inner {
   width: min(1200px, calc(100% - 48px));
   margin-inline: auto;
 }
@@ -305,6 +305,7 @@ b, strong { font-weight: 700; }
   display: flex; gap: 8px; overflow-x: auto;
   padding: 4px 0 13px;
   justify-content: center;
+  justify-content: safe center;
   scrollbar-width: none;
 }
 .cat-nav::-webkit-scrollbar { display: none; }
@@ -415,9 +416,12 @@ b, strong { font-weight: 700; }
 .section-line { flex: 1; height: 1px; background: linear-gradient(90deg, var(--line), transparent); }
 
 .product-grid {
-  display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px;
+  --grid-gap: 18px;
+  display: flex; flex-wrap: wrap; justify-content: center;
+  gap: var(--grid-gap);
 }
 .product-card {
+  flex: 0 1 calc((100% - var(--grid-gap) * 3) / 4); min-width: 0;
   background: #fff; border: 1px solid var(--line); border-radius: 24px;
   overflow: hidden; display: flex; flex-direction: column;
   box-shadow: var(--shadow-sm);
@@ -1333,7 +1337,7 @@ table.data-table { width: 100%; border-collapse: collapse; font-size: 12px; min-
   .search-box { width: 210px; }
   .btn-orders span { display: none; }
   .btn-orders { padding: 10px 12px; }
-  .product-grid { grid-template-columns: repeat(3, 1fr); }
+  .product-card { flex-basis: calc((100% - var(--grid-gap) * 2) / 3); }
   .kpi-grid { grid-template-columns: repeat(2, 1fr); }
   .dash-grid { grid-template-columns: 1fr; }
   .hero { gap: 30px; }
@@ -1384,7 +1388,7 @@ table.data-table { width: 100%; border-collapse: collapse; font-size: 12px; min-
 }
 
 @media (max-width: 620px) {
-  .topbar-inner, .shop-main, .footer-inner { width: calc(100% - 32px); }
+  .topbar-inner, .cat-nav, .shop-main, .footer-inner { width: calc(100% - 32px); }
   .cat-nav { justify-content: flex-start; }
   .promo-track { font-size: 10px; gap: 30px; }
   .brand-name { font-size: 19px; }
@@ -1392,7 +1396,8 @@ table.data-table { width: 100%; border-collapse: collapse; font-size: 12px; min-
   .logo-mark { width: 42px; height: 42px; }
   .cart-label { display: none; }
   .btn-cart { padding: 10px 12px; }
-  .product-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .product-grid { --grid-gap: 12px; }
+  .product-card { flex-basis: calc((100% - var(--grid-gap)) / 2); }
   .product-body { padding: 12px; }
   .product-body h4 { font-size: 13.5px; }
   .product-desc { font-size: 11.5px; min-height: 34px; }
