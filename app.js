@@ -1084,8 +1084,7 @@ function renderSyncChip() {
 function renderCategoryNav() {
   const nav = $('#catNav');
   const cats = data.categories.filter((c) => data.products.some((p) => p.cat === c.id && p.active));
-  nav.innerHTML = `<button class="cat-btn active" type="button" data-act="go-cat" data-cat="all">${icon('grid')} Tudo</button>` +
-    cats.map((c) => `<button class="cat-btn" type="button" data-act="go-cat" data-cat="${esc(c.id)}">${icon(c.icon || 'hanger')} ${esc(c.name)}</button>`).join('');
+  nav.innerHTML = cats.map((c) => `<button class="cat-btn" type="button" data-act="go-cat" data-cat="${esc(c.id)}" title="Ir para ${esc(c.name)}">${icon(c.icon || 'hanger')} ${esc(c.name)}</button>`).join('');
 }
 
 function productCard(p) {
@@ -3294,14 +3293,11 @@ function handleAction(act, el) {
   switch (act) {
     case 'go-cat': {
       const cat = el.dataset.cat;
+      const backToTop = el.classList.contains('active');
       if (state.search) { state.search = ''; $('#searchInput').value = ''; renderMenu(); }
-      $$('.cat-btn').forEach((b) => b.classList.toggle('active', b.dataset.cat === cat));
-      if (cat === 'all') {
-        $('.menu-head').scrollIntoView({ behavior: 'smooth', block: 'start' });
-      } else {
-        const section = $(`#cat-${cat}`);
-        if (section) section.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
+      $$('.cat-btn').forEach((b) => b.classList.toggle('active', !backToTop && b === el));
+      const target = backToTop ? $('.menu-head') : $(`#cat-${cat}`);
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
       break;
     }
     case 'scroll-menu': {
