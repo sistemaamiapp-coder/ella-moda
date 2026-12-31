@@ -1063,8 +1063,12 @@ function applySettings() {
   const fh = $('#footerHours');
   if (fh) {
     const days = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'];
-    const open = (s.hours || []).map((h, i) => (h ? days[i] : null)).filter(Boolean);
-    fh.textContent = `${open.length ? open.join(' · ') : 'Atendimento por agendamento'} · hoje ${todayHoursLabel()} · entrega na região`;
+    const hoje = new Date().getDay();
+    const open = (s.hours || []).map((h, i) =>
+      (h ? `<span class="fh-day${i === hoje ? ' is-today' : ''}">${days[i]}</span>` : null)).filter(Boolean);
+    const horas = todayHoursLabel();
+    const fechada = horas === 'Fechado hoje';
+    fh.innerHTML = `${open.length ? open.join('<span class="fh-sep">·</span>') : 'Atendimento por agendamento'}<span class="fh-sep">·</span> ${fechada ? '<span class="fh-hours">hoje fechado</span>' : `hoje <span class="fh-hours">${esc(horas)}</span>`}`;
   }
   renderSyncChip();
 }
